@@ -18,6 +18,7 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border
 #chat{white-space:pre-wrap;line-height:1.6;background:#edf5f0;padding:15px;border-radius:12px}
 small{color:#666}
 .lead{background:#edf5f0;padding:15px;border-radius:12px;margin:10px 0;white-space:pre-wrap}
+#statusnotis{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:#18382e;color:white;padding:14px 20px;border-radius:12px;box-shadow:0 4px 18px #0003;z-index:10}
 </style>
 </head>
 <body>
@@ -55,13 +56,22 @@ small{color:#666}
 <div id="register"></div>
 </section>
 
-<small>Nordbygg 1.1 – Demo. Använd endast fiktiva kunduppgifter. Svaren är simulerade och uppgifterna sparas lokalt.</small>
+<small>Nordbygg 1.2 – Demo. Använd endast fiktiva kunduppgifter. Svaren är simulerade och uppgifterna sparas lokalt.</small>
 </main>
+<div id="statusnotis" role="status" aria-live="polite" hidden></div>
 
 <script>
 const el=id=>document.getElementById(id);
 let kunder=JSON.parse(localStorage.getItem('nordbygg')||'[]');
 
+let notisTimer;
+function visaNotis(text){
+const n=el('statusnotis');
+n.hidden=false;
+n.textContent=text;
+clearTimeout(notisTimer);
+notisTimer=setTimeout(()=>{n.hidden=true;n.textContent='';},3500);
+}
 function visa(id){
 el('kund').hidden=id!=='kund';
 el('foretag').hidden=id!=='foretag';
@@ -123,7 +133,7 @@ let select=document.createElement('select');
 select.style.cssText='font-size:16px;padding:10px;margin-top:10px;border-radius:8px';
 ['Ny','Pågående','Klar'].forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;select.appendChild(o);});
 select.value=k.status||'Ny';
-select.addEventListener('change',()=>{k.status=select.value;localStorage.setItem('nordbygg',JSON.stringify(kunder));});
+select.addEventListener('change',()=>{k.status=select.value;localStorage.setItem('nordbygg',JSON.stringify(kunder));visaNotis('Status sparad: '+k.namn+' – '+k.status);});
 label.appendChild(select);
 kort.appendChild(label);
 lista.appendChild(kort);
