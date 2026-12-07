@@ -23,7 +23,7 @@ using (
   or nordbygg_private.is_platform_owner()
 );
 
-create policy platform_member_self_or_owner_read
+create policy platform_members_self_or_owner
 on public.platform_members
 for select
 to authenticated
