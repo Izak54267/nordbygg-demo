@@ -19,6 +19,10 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border
 small{color:#666}
 .lead{background:#edf5f0;padding:15px;border-radius:12px;margin:10px 0;white-space:pre-wrap}
 #statusnotis{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:#18382e;color:white;padding:14px 20px;border-radius:12px;box-shadow:0 4px 18px #0003;z-index:10}
+ .lead summary{cursor:pointer;font-size:18px;font-weight:600;white-space:normal;padding:8px 0}
+.lead .casebody{margin-top:12px;white-space:pre-wrap}
+.casebadge{display:block;font-size:13px;font-weight:500;color:#176a51;margin:5px 0}
+#projekttyp{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;background:white}
 </style>
 </head>
 <body>
@@ -43,6 +47,8 @@ small{color:#666}
 <input id="namn" placeholder="Namn (testuppgift)">
 <input id="kontakt" placeholder="Telefon (testuppgift)">
 <input id="ort" placeholder="Ort">
+<label for="projekttyp">Typ av projekt</label>
+<select id="projekttyp"><option value="">Välj projekttyp</option><option>Altanbygge</option><option>Husbygge</option><option>Badrumsrenovering</option><option>Köksrenovering</option><option>Tillbyggnad</option><option>Takrenovering</option><option>Övrigt</option></select>
 <textarea id="projekt" placeholder="Beskriv ditt projekt"></textarea>
 <button onclick="offert()">Skicka förfrågan</button>
 <p id="status"></p>
@@ -52,11 +58,11 @@ small{color:#666}
 <h2>Hantverkarens kontrollpanel</h2>
 <p>Inkommande offertförfrågningar</p>
 <h1 id="antal">0</h1>
-<h3>Kundregister</h3>
+<h3>Ärenden</h3>
 <div id="register"></div>
 </section>
 
-<small>Nordbygg 1.3 – Demo. Använd endast fiktiva kunduppgifter. Svaren är simulerade och uppgifterna sparas lokalt.</small>
+<small>Nordbygg 1.4 – Demo. Använd endast fiktiva kunduppgifter. Svaren är simulerade och uppgifterna sparas lokalt.</small>
 </main>
 <div id="statusnotis" role="status" aria-live="polite" hidden></div>
 
@@ -100,19 +106,31 @@ let namn=el('namn').value.trim();
 let kontakt=el('kontakt').value.trim();
 let ort=el('ort').value.trim();
 let projekt=el('projekt').value.trim();
+let typ=el('projekttyp').value;
 
-if(!namn||!kontakt||!ort||!projekt){
+if(!namn||!kontakt||!ort||!projekt||!typ){
 el('status').textContent='Fyll i alla fält.';
 return;
 }
 
-kunder.unshift({namn,kontakt,ort,projekt,status:'Ny',datum:new Date().toLocaleDateString('sv-SE')});
+kunder.unshift({namn,kontakt,ort,projekt,typ,status:'Ny',datum:new Date().toLocaleDateString('sv-SE')});
 localStorage.setItem('nordbygg',JSON.stringify(kunder));
 el('status').textContent='Tack! Din testförfrågan har registrerats.';
-['namn','kontakt','ort','projekt'].forEach(id=>el(id).value='');
+['namn','kontakt','ort','projekt','projekttyp'].forEach(id=>el(id).value='');
 uppdatera();
 }
 
+function projekttyp(k){
+if(k.typ)return k.typ;
+const p=k.projekt||'';
+if(/altan/i.test(p))return 'Altanbygge';
+if(/badrum/i.test(p))return 'Badrumsrenovering';
+if(/kök/i.test(p))return 'Köksrenovering';
+if(/husbygge|bygga hus|nybygg/i.test(p))return 'Husbygge';
+if(/tillbygg/i.test(p))return 'Tillbyggnad';
+if(/tak/i.test(p))return 'Takrenovering';
+return 'Övrigt';
+}
 function uppdatera(){
 el('antal').textContent=kunder.length;
 let lista=el('register');
@@ -123,8 +141,18 @@ lista.textContent='Inga förfrågningar ännu.';
 }
 
 kunder.forEach(k=>{
+let arende=document.createElement('details');
+arende.className='lead';
+let summary=document.createElement('summary');
+summary.textContent=projekttyp(k);
+let badge=document.createElement('span');
+badge.className='casebadge';
+const statusText=()=>!k.status||k.status==='Ny'?'Nytt ärende':k.status;
+badge.textContent=statusText();
+summary.appendChild(badge);
+arende.appendChild(summary);
 let kort=document.createElement('div');
-kort.className='lead';
+kort.className='casebody';
 kort.textContent='FÖRFRÅGAN\n'+k.namn+'\nTelefon: '+k.kontakt+'\nOrt: '+(k.ort||'')+'\nProjekt: '+k.projekt+'\nDatum: '+(k.datum||'');
 let label=document.createElement('label');
 label.style.display='block';
@@ -133,7 +161,7 @@ let select=document.createElement('select');
 select.style.cssText='font-size:16px;padding:10px;margin-top:10px;border-radius:8px';
 ['Ny','Pågående','Klar'].forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;select.appendChild(o);});
 select.value=k.status||'Ny';
-select.addEventListener('change',()=>{k.status=select.value;localStorage.setItem('nordbygg',JSON.stringify(kunder));visaNotis('Status sparad: '+k.namn+' – '+k.status);});
+select.addEventListener('change',()=>{k.status=select.value;badge.textContent=statusText();localStorage.setItem('nordbygg',JSON.stringify(kunder));visaNotis('Status sparad: '+k.namn+' – '+k.status);});
 label.appendChild(select);
 kort.appendChild(label);
 let anteckningsLabel=document.createElement('label');
@@ -155,7 +183,8 @@ localStorage.setItem('nordbygg',JSON.stringify(kunder));
 visaNotis('Anteckning sparad: '+k.namn);
 });
 kort.appendChild(spara);
-lista.appendChild(kort);
+arende.appendChild(kort);
+lista.appendChild(arende);
 });
 }
 uppdatera();
