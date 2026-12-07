@@ -27,7 +27,7 @@ Miljö: GitHub Pages-demot och Supabase-projektet Nordbygg (`kjuqtkmrzoecfnzsxic
 
 - Verifiera synkronisering från två fysiska enheter. Två samtidiga sessioner testades i separata flikar i samma webbläsare.
 - Den befintliga offertblanketten i `index.html` använder fortfarande `localStorage`; den är inte ansluten till Supabase. Den separata `offert-test.html` är ett fiktivt testflöde, inte en produktionsblankett.
-- GitHub Pages-builden för den nya testsidan var fortfarande pågående vid senaste kontrollen; testsidans publicerade URL svarade 404 och har därför inte verifierats live.
+- GitHub Pages-builden för testformulärets commit (`3c2aa10`) slutfördes med resultat `success`. Den manuella webbläsarkontrollen fick 404 innan builden hann bli klar; formulärets livevisning öppnades inte på nytt efter framgångsrik build och är därför inte manuellt bekräftad.
 - Test-Edge Function är publik (`verify_jwt=false`) eftersom formulärinskick inte kräver användarinloggning. Den är hårdkodad till de två fiktiva testföretagen och validerar endast fiktiva testvärden. Ett anrop utan `apikey` accepterades i testet; detta är dokumenterat och ska inte användas som produktionsskydd.
 - Testfunktionens hastighetsgräns är minnesbaserad per Edge-instans (5 anrop/minut), vilket är ett grundskydd och inte en tillräcklig produktionslösning mot distribuerad spam.
 - Produktionssäkerhet, GDPR-krav, gallring, export/radering, backup/återställning och juridiska avtal är inte verifierade.
