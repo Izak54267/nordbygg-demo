@@ -10,11 +10,12 @@ Miljö: GitHub Pages-demot och Supabase-projektet Nordbygg (`kjuqtkmrzoecfnzsxic
 | GitHub-repo och gren | `Izak54267/nordbygg-demo`, standardgren `main`; anslutningen har läs- och skrivbehörighet. |
 | Publicering | `molntest.html` laddas från GitHub Pages och visar inloggningsformuläret. |
 | Supabase-projekt | Aktivt (`ACTIVE_HEALTHY`), Stockholm-regionen. |
-| Databasschema | `companies`, `staff_members` och `cases) finns. RLS är aktiverat för samtliga. |
+| Databasschema | `companies`, `staff_members` och `cases` finns. RLS är aktiverat för samtliga. |
 | Data | Alla tre tabeller rapporterar noll rader. Inga testföretag, personalposter eller testärenden har skapats. |
-| Anonym åtkomst | Inga tabellbehörigheter för rollen `anon` eller `public` hittades i `information_schema.role_table_grants`. Policies gäller `authenticated`. Detta är en kontroll av databasmetadata; ett HTTP-anrop mot REST API har ännu inte provats. |
+| Anonym åtkomst | `has_table_privilege` returnerade `false` för anon-läsning av alla tre tabeller och anon-skapande av ärenden. Policies gäller `authenticated`. Detta kontrollerar Postgres-behörigheter; ett HTTP-anrop mot REST API har ännu inte provats. |
 | Personalåtkomst | Policies begränsar företag och ärenden via `staff_members.company_id` och `auth.uid()`. Personal kan läsa sin egen medlemsrad. `cases` har radregler för läsning, skapande, uppdatering och radering. Kolumnbehörigheter begränsar skapande till kund-/projektfält och uppdatering till status och anteckning. |
-| Säkerhetsråd | Supabase-issues rapporterar inga säkerhets- eller hälsoproblem. Två informationsnivå-varningar gäller prestanda: saknat index på `staff_members.company_id` och oanvänt index på `cases.company_id`. |
+| Databasindex | Lade till migrationen `index_staff_members_company_id` med index på `staff_members.company_id`, som RLS- och företagsuppslag använder. |
+| Säkerhetsråd | Supabase-issues rapporterar inga säkerhets- eller hälsoproblem. Prestandakontrollen visar två oanvända index: `cases_company_idx` och det nya `staff_members_company_id_idx`. Båda tabellerna är tomma, så indexanvändning kan inte bedömas med verklig belastning. |
 | Kostnader | Inga betalda tjänster aktiverade. |
 
 ## Blockerat / ej verifierat
