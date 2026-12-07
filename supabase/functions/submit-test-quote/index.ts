@@ -26,7 +26,7 @@ function response(status: number, body: Record<string, unknown>, origin = "") {
     headers.set("Access-Control-Allow-Headers", "apikey, authorization, content-type, x-client-info");
     headers.set("Access-Control-Max-Age", "600");
   }
-  return new Response(JSON.stringify(body), { status, headers });
+  return new Response(status === 204 ? null : JSON.stringify(body), { status, headers });
 }
 
 function adminKey(): string {
