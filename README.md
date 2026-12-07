@@ -10,6 +10,7 @@ Nordbygg utvecklas som en digital kundmottagning och ett lättviktigt kundärend
 - Företagskontrollpanel: https://izak54267.github.io/nordbygg-demo/kontrollpanel.html
 - CEO administration: https://izak54267.github.io/nordbygg-demo/admin.html
 - Integritets- och dataskyddsstatus: https://izak54267.github.io/nordbygg-demo/integritet.html
+- GDPR-arbetsdokument: https://izak54267.github.io/nordbygg-demo/GDPR-ARBETSDOKUMENT.md
 
 ## Teknik
 
