@@ -34,6 +34,12 @@ Senast uppdaterad: 2026-12-07. Alla testdata ska vara fiktiva.
 9. Abonnemang/betalning väntar på separat affärsbeslut och kostnadsgodkännande.
 10. Fyra äldre migrationsposter i Supabase (grundschema, tenant-isolering, insert-regel och index) saknar motsvarande SQL-filer i GitHub. De tre senaste RLS-/privilegiemigreringarna finns nu i repot med versionsnummer som matchar databasen; en verifierad baslinje behövs innan en ny miljö kan återskapas från repo.
 
+## Kundägd installationsmodell
+
+- Ägaren har bekräftat att kunderna ska driva sin egen webbplats och databas; Nordbygg säljer webbplats/kod. En separat mall finns i [kundpaket/](kundpaket/), med kundkonfiguration, egen Supabase-baslinje och serverfunktion.
+- Mallen använder endast kundens eget Supabase-projekt efter att kunden konfigurerat det. Den är ännu inte installerad eller integrationstestad mot en separat kundmiljö och ska inte användas för riktiga personuppgifter innan rate-limit/anti-spam, gallring, export/radering, backup/återställning och säkerhetsgranskning är klara.
+- Rollfördelningen bestäms av den faktiska behandlingen. Om Nordbygg inte tar emot eller får åtkomst till kundärenden kan kundföretaget vara ansvarigt för sin egen kundhantering; supportåtkomst eller central drift kräver en ny bedömning och eventuellt biträdesavtal.
+
 ## Domän och GDPR-uppdatering
 
 - GitHub Pages använder fortsatt den kostnadsfria adressen https://izak54267.github.io/nordbygg-demo/. Ingen egen domän finns tillgänglig att koppla. En GitHub Pages custom domain kräver en domän som användaren äger och kan konfigurera DNS för; ingen domän har köpts eller ändrats.
