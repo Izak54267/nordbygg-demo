@@ -1,0 +1,4 @@
+project_id = "customer-project-ref"
+
+[functions.submit-quote]
+verify_jwt = false
