@@ -13,7 +13,7 @@ Senast uppdaterad: 2026-12-07. Alla testdata ska vara fiktiva.
 
 ## Verifierat
 
-- GitHub-repo `Izak54267/nordbygg-demo`, gren `main`; ändringarna ligger i tre sammanhängande commits.
+- GitHub-repo `Izak54267/nordbygg-demo`, gren `main`; webb- och dokumentationsändringarna är sammanhängande på huvudgrenen.
 - Huvudsida, kontrollpanel och integritetsstatus öppnades live från GitHub Pages efter publicering.
 - Supabase-projektet är `ACTIVE_HEALTHY` i regionen `eu-north-1` (Stockholm).
 - RLS är aktivt för företagsdata och plattformsmedlemmar. Supabase-policykatalogen visar tenantregler och separat owner-behörighet.
