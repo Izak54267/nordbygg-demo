@@ -16,13 +16,14 @@ Senast uppdaterad: 2026-12-07. Alla testdata ska vara fiktiva.
 - GitHub-repo `Izak54267/nordbygg-demo`, gren `main`; webb- och dokumentationsändringarna är sammanhängande på huvudgrenen.
 - Huvudsida, kontrollpanel och integritetsstatus öppnades live från GitHub Pages efter publicering.
 - Supabase-projektet är `ACTIVE_HEALTHY` i regionen `eu-north-1` (Stockholm).
-- RLS är aktivt för företagsdata och plattformsmedlemmar. Supabase-policykatalogen visar tenantregler och separat owner-behörighet.
+- RLS är aktivt för företagsdata och plattformsmedlemmar. De parallella policyvarningarna har konsoliderats. Personalens SQL-behörigheter begränsas till ärendeskapande inom egen tenant samt uppdatering av status och interna anteckningar; företags-ID kan inte ändras.
+- RLS/privilegier återtestades med fiktiva Alfa/Beta-konton i rollback-transaktioner: eget företags läsning/skrivning fungerade, korsföretagsinsättning blockerades, korsföretagsändring/radering påverkade 0 rader. Persistenta antal förblev Alfa 3, Beta 2. CEO-ägaren kan se båda företagen enligt tidigare behörighetsbeslut.
 - Tidigare Etapp 1-rapport beskriver fiktiv Alfa/Beta-isolering, autentiserade offerter och anonymt nekade REST-anrop: [ETAPP-1-VERIFIERING.md](ETAPP-1-VERIFIERING.md).
 - Senaste Supabase security check har en kvarstående varning: leaked password protection är avstängt.
 
 ## Kvar före produktionsdrift
 
-1. Slutför interaktiv inloggning och CRUD-test i företagskontrollpanelen med fiktiva testkonton; gör också en andra fysisk enhet-test.
+1. SQL-rolltesterna för CRUD är klara efter privilegieändringen. Bekräfta fortfarande hela kontrollpanelens UI-flöde mot live Auth och en andra fysisk enhet.
 2. Skydd mot läckta lösenord är avstängt. Supabases aktuella dokumentation anger att funktionen kräver Pro-plan eller högre ([lösenordssäkerhet](https://supabase.com/docs/guides/auth/password-security)). Projektet är avsett att ligga kvar på Free, så jag har inte uppgraderat eller skapat en kostnad. CEO-beslut krävs om planen ska uppgraderas för att aktivera funktionen; varningen kvarstår tills dess.
 3. Bygg onboarding med separat företagspersonal och företagsspecifika profiler/mottagningsidentifierare. Nuvarande testform kan inte ta emot från godtyckliga företag.
 4. Ersätt test-endpointen med en produktionslösning med robust spam-/rate-limit-skydd, servervalidering och rätt routing innan den tar emot personuppgifter.
