@@ -12,7 +12,7 @@ Miljö: GitHub Pages-demot och Supabase-projektet Nordbygg (`kjuqtkmrzoecfnzsxic
 | Supabase-projekt | Aktivt (`ACTIVE_HEALTHY`), Stockholm-regionen. |
 | Testdata | Skapade företagen Fiktivt testföretag Alfa och Beta, två personalposter och två testärenden – ett per företag. Testkonton: `nordbygg-alfa@example.invalid` och `nordbygg-beta@example.invalid`. |
 | RLS | Aktiverat för `companies`, `staff_members` och `cases`. Policies använder personalens `company_id` och `auth.uid()`. Personal kan läsa sin egen medlemsrad. `cases` har radregler för läsning, skapande, uppdatering och radering. Kolumnbehörigheter begränsar skapande till kund-/projektfält och uppdatering till status och anteckning. |
-| Inloggning och datahämtning | Båda fiktiva kontona loggade in genom det publicerade molntestet. Varje konto kunde läsa sitt eget ärende; det andra företagets ärende visades inte. |
+| Inloggning och datahämtning | Båda fiktiva kontona loggade in genom det publicerade molntestet i separata webbläsarflikar samtidigt. Alfa såg endast Alfas ärende; Beta såg endast Betas ärende. |
 | Ärendeskapande | Molntestets autentiserade formulär skapade ett fiktivt altanärende för vardera företaget. Databasen visar ett ärende per företags-ID, båda med status `Ny`. |
 | Utloggning | Molntestet återgick till inloggningsvyn och visade ”Utloggad lokalt” för båda kontona. Serverns token-revokering verifierades inte separat. |
 | Nekade försök | Under transaktioner med rollen `authenticated` och respektive användar-ID returnerade riktad läsning av det andra företagets ärende 0 rader. Uppdateringsförsök returnerade inga rader. Betas försök att skapa ett ärende med Alfas företags-ID nekades med RLS-fel `42501`. |
@@ -23,7 +23,7 @@ Miljö: GitHub Pages-demot och Supabase-projektet Nordbygg (`kjuqtkmrzoecfnzsxic
 
 ## Återstår
 
-- Verifiera två samtidiga sessioner eller två separata enheter. Testerna gjordes sekventiellt i samma webbläsare.
+- Verifiera synkronisering från två fysiska enheter. Två samtidiga sessioner testades i separata flikar i samma webbläsare.
 - Prova motsvarande otillåtna anrop direkt över HTTP mot REST API.
 - Kontrollera separat att Supabase Auth återkallar token vid utloggning.
 - Den publika offertblanketten i `index.html` använder fortfarande `localStorage`; den är inte ansluten till Supabase.
