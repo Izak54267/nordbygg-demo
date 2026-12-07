@@ -1,6 +1,126 @@
+
 <!DOCTYPE html>
-<html>
- <body>
-    <h1>Nordbygg Service – demo</h1>
- </body>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nordbygg</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,sans-serif;background:#f2f2f7;margin:0;color:#18382e}
+header{background:#18382e;color:white;padding:25px}
+h1{margin:0}
+main{padding:16px;max-width:600px;margin:auto}
+section{background:white;padding:18px;border-radius:16px;margin:15px 0}
+button{background:#176a51;color:white;border:0;padding:14px;border-radius:12px;margin:4px;font-size:16px}
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
+#chat{white-space:pre-wrap;line-height:1.6;background:#edf5f0;padding:15px;border-radius:12px}
+small{color:#666}
+.lead{background:#edf5f0;padding:15px;border-radius:12px;margin:10px 0;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>
+<h1>Nordbygg</h1>
+<p>Din digitala byggassistent</p>
+</header>
+<main>
+<button onclick="visa('kund')">Kundchatt</button>
+<button onclick="visa('foretag')">Kontrollpanel</button>
+
+<section id="kund">
+<h2>Hur kan vi hjälpa dig?</h2>
+<div id="chat">Hej! Välkommen till Nordbygg. Vad vill du bygga eller renovera?</div>
+<button onclick="svara('Bygga altan')">Altan</button>
+<button onclick="svara('Renovera kök')">Kök</button>
+<button onclick="svara('Renovera badrum')">Badrum</button>
+<input id="fraga" placeholder="Skriv din fråga">
+<button onclick="svara()">Skicka</button>
+
+<h3>Begär kostnadsfri offert</h3>
+<input id="namn" placeholder="Namn (testuppgift)">
+<input id="kontakt" placeholder="Telefon (testuppgift)">
+<input id="ort" placeholder="Ort">
+<textarea id="projekt" placeholder="Beskriv ditt projekt"></textarea>
+<button onclick="offert()">Skicka förfrågan</button>
+<p id="status"></p>
+</section>
+
+<section id="foretag" hidden>
+<h2>Hantverkarens kontrollpanel</h2>
+<p>Inkommande offertförfrågningar</p>
+<h1 id="antal">0</h1>
+<h3>Kundregister</h3>
+<div id="register"></div>
+</section>
+
+<small>Nordbygg 1.0 – Demo. Använd endast fiktiva kunduppgifter. Svaren är simulerade och uppgifterna sparas lokalt.</small>
+</main>
+
+<script>
+const el=id=>document.getElementById(id);
+let kunder=JSON.parse(localStorage.getItem('nordbygg')||'[]');
+
+function visa(id){
+el('kund').hidden=id!=='kund';
+el('foretag').hidden=id!=='foretag';
+uppdatera();
+}
+
+function svara(text){
+let q=text||el('fraga').value.trim();
+if(!q)return;
+let r='Berätta gärna mer om ditt projekt och fyll i vårt offertformulär.';
+if(/altan/i.test(q)){
+r='Vi hjälper dig gärna att bygga en altan. Hur stor altan önskar du? Priset beror på material och konstruktion.';
+}else if(/kök/i.test(q)){
+r='Vi hjälper till med köksrenoveringar. Vill du renovera hela köket eller bara delar av det?';
+}else if(/badrum/i.test(q)){
+r='Vi hjälper dig gärna med badrumsrenovering. Beskriv ditt projekt i offertformuläret.';
+}else if(/pris|kostar/i.test(q)){
+r='Priset beror på projektets omfattning. Begär gärna en kostnadsfri offert.';
+}
+el('chat').textContent+='\n\nDu: '+q+'\n\nNordbygg: '+r;
+el('fraga').value='';
+}
+
+function offert(){
+let namn=el('namn').value.trim();
+let kontakt=el('kontakt').value.trim();
+let ort=el('ort').value.trim();
+let projekt=el('projekt').value.trim();
+
+if(!namn||!kontakt||!ort||!projekt){
+el('status').textContent='Fyll i alla fält.';
+return;
+}
+
+kunder.unshift({namn,kontakt,ort,projekt,datum:new Date().toLocaleDateString('sv-SE')});
+localStorage.setItem('nordbygg',JSON.stringify(kunder));
+el('status').textContent='Tack! Din testförfrågan har registrerats.';
+['namn','kontakt','ort','projekt'].forEach(id=>el(id).value='');
+uppdatera();
+}
+
+function uppdatera(){
+el('antal').textContent=kunder.length;
+let lista=el('register');
+lista.replaceChildren();
+
+if(!kunder.length){
+lista.textContent='Inga förfrågningar ännu.';
+}
+
+kunder.forEach(k=>{
+let kort=document.createElement('div');
+kort.className='lead';
+kort.textContent='NY FÖRFRÅGAN\n'+k.namn+'\nTelefon: '+k.kontakt+'\nOrt: '+(k.ort||'')+'\nProjekt: '+k.projekt+'\nDatum: '+(k.datum||'');
+lista.appendChild(kort);
+});
+}
+uppdatera();
+</script>
+</body>
 </html>
+
