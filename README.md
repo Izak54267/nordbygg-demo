@@ -14,7 +14,7 @@ Nordbygg utvecklas som en digital kundmottagning och ett lättviktigt kundärend
 
 ## Kundägd installationsmall
 
-En separat startmall finns i [kundpaket/](https://github.com/Izak54267/nordbygg-demo/tree/main/kundpaket). Den är tänkt att installeras på kundens egen webbplats med kundens eget Supabase-projekt. Central demo och testdatabas är fortsatt avskilda och innehåller endast fiktiva testdata. Kundpaketet är en utvecklingsmall; det är inte säkerhetsgranskat eller godkänt för skarp insamling.
+En separat startmall finns i [kundpaket/](https://github.com/Izak54267/nordbygg-demo/tree/main/kundpaket). Den är tänkt att installeras på kundens egen webbplats med kundens eget Supabase-projekt. Central demo och testdatabas är fortsatt avskilda och innehåller endast fiktiva testdata. Nordbyggs supportmodell ger inte Nordbygg åtkomst till kundernas ärenden eller kundägda Supabase-projekt. Kundpaketet är en utvecklingsmall; det är inte säkerhetsgranskat eller godkänt för skarp insamling.
 
 ## Teknik
 
