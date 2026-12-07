@@ -12,6 +12,10 @@ Nordbygg utvecklas som en digital kundmottagning och ett lättviktigt kundärend
 - Integritets- och dataskyddsstatus: https://izak54267.github.io/nordbygg-demo/integritet.html
 - GDPR-arbetsdokument: https://izak54267.github.io/nordbygg-demo/GDPR-ARBETSDOKUMENT.md
 
+## Kundägd installationsmall
+
+En separat startmall finns i [kundpaket/](https://github.com/Izak54267/nordbygg-demo/tree/main/kundpaket). Den är tänkt att installeras på kundens egen webbplats med kundens eget Supabase-projekt. Central demo och testdatabas är fortsatt avskilda och innehåller endast fiktiva testdata. Kundpaketet är en utvecklingsmall; det är inte säkerhetsgranskat eller godkänt för skarp insamling.
+
 ## Teknik
 
 - Statisk webbpublicering via GitHub Pages.
