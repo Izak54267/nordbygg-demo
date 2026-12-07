@@ -46,8 +46,18 @@ function adminKey(): string {
 
 function allowedRequest(requestKey: string): boolean {
   const now = Date.now();
+  if (buckets.size >= 5000) {
+    for (const [key, value] of buckets) {
+      if (now - value.started >= WINDOW_MS) buckets.delete(key);
+    }
+  }
   const prior = buckets.get(requestKey);
-  if (!prior || now - prior.started >= WINDOW_MS) {
+  if (!prior) {
+    if (buckets.size >= 5000) return false;
+    buckets.set(requestKey, { started: now, count: 1 });
+    return true;
+  }
+  if (now - prior.started >= WINDOW_MS) {
     buckets.set(requestKey, { started: now, count: 1 });
     return true;
   }
@@ -70,7 +80,7 @@ Deno.serve(async (req: Request) => {
   }
   const declaredLength = Number(req.headers.get("content-length") || "0");
   if (declaredLength > 8192) return response(413, { error: "Request too large." }, origin);
-  const ip = (req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
+  const ip = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
   if (!allowedRequest(ip || "unknown")) {
     return response(429, { error: "För många testförfrågningar. Försök igen om en minut." }, origin);
   }
