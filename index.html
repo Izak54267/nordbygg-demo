@@ -1,194 +1,164 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sv">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>Nordbygg</title>
-<style>
-*{box-sizing:border-box}
-body{font-family:-apple-system,sans-serif;background:#f2f2f7;margin:0;color:#18382e}
-header{background:#18382e;color:white;padding:25px}
-h1{margin:0}
-main{padding:16px;max-width:600px;margin:auto}
-section{background:white;padding:18px;border-radius:16px;margin:15px 0}
-button{background:#176a51;color:white;border:0;padding:14px;border-radius:12px;margin:4px;font-size:16px}
-input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
-#chat{white-space:pre-wrap;line-height:1.6;background:#edf5f0;padding:15px;border-radius:12px}
-small{color:#666}
-.lead{background:#edf5f0;padding:15px;border-radius:12px;margin:10px 0;white-space:pre-wrap}
-#statusnotis{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:#18382e;color:white;padding:14px 20px;border-radius:12px;box-shadow:0 4px 18px #0003;z-index:10}
- .lead summary{cursor:pointer;font-size:18px;font-weight:600;white-space:normal;padding:8px 0}
-.lead .casebody{margin-top:12px;white-space:pre-wrap}
-.casebadge{display:block;font-size:13px;font-weight:500;color:#176a51;margin:5px 0}
-#projekttyp{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;background:white}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nordbygg utvecklas som en digital receptionist och ett enkelt kundhanteringssystem för svenska byggföretag.">
+  <meta name="theme-color" content="#123c31">
+  <title>Nordbygg — Fånga nästa uppdrag</title>
+  <style>
+    :root{color-scheme:light;--green:#123c31;--green-2:#1d614b;--mint:#e8f0e8;--paper:#f7f6f1;--ink:#172b25;--muted:#58665f;--orange:#eea15a;--line:#dce4dc;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+    .wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+    .topbar{padding:21px 0;border-bottom:1px solid var(--line);background:var(--paper)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-size:19px;font-weight:800;letter-spacing:.08em;color:var(--green)}
+    .brandmark{display:grid;place-items:center;width:34px;height:34px;background:var(--green);color:white;border-radius:10px;font-size:16px;letter-spacing:0}
+    .navlinks{display:flex;align-items:center;gap:28px}
+    .navlinks a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:600}
+    .navlinks a:hover{color:var(--green)}
+    .navlinks .navcta{color:var(--green);border:1px solid #9db5a8;padding:9px 15px;border-radius:999px}
+    .hero{position:relative;overflow:hidden;padding:74px 0 82px;background:var(--green);color:white}
+    .hero:after{content:"";position:absolute;width:420px;height:420px;right:-110px;top:-150px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 46px #ffffff0d,0 0 0 96px #ffffff09}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:#c5d8c9;font-weight:750;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:22px;height:2px;background:var(--orange)}
+    h1{max-width:680px;margin:20px 0;font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.045em}
+    .hero p{max-width:620px;margin:0;color:#d9e5dc;font-size:18px;line-height:1.65}
+    .actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 19px;border-radius:999px;text-decoration:none;font-weight:750;font-size:14px;transition:transform .15s ease,background .15s ease}
+    .button:hover{transform:translateY(-2px)}
+    .button-primary{background:var(--orange);color:#182a22}
+    .button-primary:hover{background:#f4b474}
+    .button-quiet{border:1px solid #b1c5b7;color:white}
+    .hero-card{max-width:380px;justify-self:end;width:100%;padding:24px;background:#ffffff0d;border:1px solid #ffffff30;border-radius:20px;backdrop-filter:blur(4px)}
+    .hero-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .hero-card-top strong{font-size:14px}
+    .demo-chip{padding:5px 10px;border:1px solid #ffffff45;border-radius:999px;font-size:11px;color:#dce8df}
+    .mini-case{padding:16px;background:#fff;color:var(--ink);border-radius:14px}
+    .mini-case-label{color:var(--green-2);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+    .mini-case h2{margin:6px 0;font-size:19px;line-height:1.25}
+    .mini-case p{font-size:13px;color:var(--muted)}
+    .mini-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:14px;padding-top:13px;font-size:12px;color:var(--muted)}
+    .status{color:#94632d;font-weight:750}
+    .section{padding:78px 0}
+    .section-head{max-width:650px;margin-bottom:32px}
+    .section-kicker{color:var(--green-2);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    h2{margin:10px 0 12px;font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.035em;color:var(--green)}
+    .section-head p{margin:0;color:var(--muted);font-size:17px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{min-height:215px;padding:24px;background:white;border:1px solid var(--line);border-radius:18px}
+    .icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:24px;background:var(--mint);border-radius:13px;color:var(--green);font-weight:850;font-size:17px}
+    .card h3{margin:0 0 8px;font-size:19px;color:var(--green)}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .how{background:var(--mint)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:steps}
+    .step{position:relative;padding:22px 22px 22px 0;border-top:1px solid #aebfb2;counter-increment:steps}
+    .step:before{content:"0" counter(steps);display:block;margin-bottom:20px;color:var(--green-2);font-size:13px;font-weight:850;letter-spacing:.08em}
+    .step h3{margin:0 0 8px;color:var(--green);font-size:20px}
+    .step p{margin:0;color:var(--muted);font-size:14px}
+    .status-section{padding:0 0 78px;background:var(--mint)}
+    .status-panel{display:flex;align-items:flex-start;justify-content:space-between;gap:35px;padding:27px 30px;background:var(--green);color:white;border-radius:18px}
+    .status-panel h2{margin:0 0 8px;color:white;font-size:23px}
+    .status-panel p{max-width:700px;margin:0;color:#d9e5dc;font-size:14px}
+    .status-pill{flex:none;padding:7px 12px;border:1px solid #ffffff4d;border-radius:999px;color:#f6cb9e;font-size:12px;font-weight:750}
+    .demo-note{margin-top:14px;color:var(--muted);font-size:12px}
+    footer{padding:25px 0;border-top:1px solid var(--line);background:var(--paper)}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:12px}
+    footer a{color:var(--green);font-weight:700;text-decoration:none}
+    @media(max-width:760px){.hero{padding:56px 0}.hero-inner{grid-template-columns:1fr;gap:38px}.hero-card{justify-self:start;max-width:440px}.cards,.steps{grid-template-columns:1fr}.card{min-height:0}.icon{margin-bottom:17px}.section{padding:58px 0}.status-section{padding-bottom:58px}.status-panel{flex-direction:column;gap:18px}.navlinks{gap:14px}.navlinks a:not(.navcta){display:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
+  </style>
 </head>
 <body>
-<header>
-<h1>Nordbygg</h1>
-<p>Din digitala byggassistent</p>
-</header>
-<main>
-<button onclick="visa('kund')">Kundchatt</button>
-<button onclick="visa('foretag')">Kontrollpanel</button>
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Huvudmeny">
+      <a class="brand" href="index.html" aria-label="Nordbygg, startsida"><span class="brandmark" aria-hidden="true">N</span><span>NORDBYGG</span></a>
+      <div class="navlinks">
+        <a href="#funktioner">För byggföretag</a>
+        <a href="#sa-fungerar-det">Så fungerar det</a>
+        <a class="navcta" href="demo.html">Se demo</a>
+      </div>
+    </nav>
+  </header>
 
-<section id="kund">
-<h2>Hur kan vi hjälpa dig?</h2>
-<div id="chat">Hej! Välkommen till Nordbygg. Vad vill du bygga eller renovera?</div>
-<button onclick="svara('Bygga altan')">Altan</button>
-<button onclick="svara('Renovera kök')">Kök</button>
-<button onclick="svara('Renovera badrum')">Badrum</button>
-<input id="fraga" placeholder="Skriv din fråga">
-<button onclick="svara()">Skicka</button>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow">Digital kundmottagning för byggföretag</div>
+          <h1>Fånga nästa uppdrag. Få ordning på varje förfrågan.</h1>
+          <p>Nordbygg utvecklas för att hjälpa byggföretag att ta emot kundfrågor, samla projektuppgifter och följa upp varje möjlighet — från första kontakt till nästa steg.</p>
+          <div class="actions">
+            <a class="button button-primary" href="demo.html">Se den fiktiva demon</a>
+            <a class="button button-quiet" href="#sa-fungerar-det">Upptäck Nordbygg</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Exempel på en förfrågan i Nordbygg">
+          <div class="hero-card-top"><strong>Ärendekoll</strong><span class="demo-chip">Exempel</span></div>
+          <div class="mini-case">
+            <div class="mini-case-label">Ny förfrågan · Altanbygge</div>
+            <h2>En tydlig start på nästa kunddialog.</h2>
+            <p>Projektuppgifter samlas i ett ärende som hantverkaren kan följa upp.</p>
+            <div class="mini-foot"><span>Teststad · Fiktivt exempel</span><span class="status">Ny</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-<h3>Begär kostnadsfri offert</h3>
-<input id="namn" placeholder="Namn (testuppgift)">
-<input id="kontakt" placeholder="Telefon (testuppgift)">
-<input id="ort" placeholder="Ort">
-<label for="projekttyp">Typ av projekt</label>
-<select id="projekttyp"><option value="">Välj projekttyp</option><option>Altanbygge</option><option>Husbygge</option><option>Badrumsrenovering</option><option>Köksrenovering</option><option>Tillbyggnad</option><option>Takrenovering</option><option>Övrigt</option></select>
-<textarea id="projekt" placeholder="Beskriv ditt projekt"></textarea>
-<button onclick="offert()">Skicka förfrågan</button>
-<p id="status"></p>
-</section>
+    <section class="section" id="funktioner">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Mer tid för hantverket</div>
+          <h2>Byggt kring hur byggjobb börjar.</h2>
+          <p>Nordbygg formas för att minska glappet mellan en kunds första fråga och företagets uppföljning.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="icon" aria-hidden="true">01</div><h3>Fånga uppdrag</h3><p>En enkel digital ingång för kunder som vill beskriva ett bygge eller en renovering.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">02</div><h3>Samla detaljer</h3><p>Projektets typ, plats och beskrivning hålls tillsammans så att nästa steg blir tydligare.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">03</div><h3>Följ upp</h3><p>En gemensam ärendelista är tänkt att göra nya och pågående förfrågningar lättare att hålla koll på.</p></article>
+        </div>
+      </div>
+    </section>
 
-<section id="foretag" hidden>
-<h2>Hantverkarens kontrollpanel</h2>
-<p>Inkommande offertförfrågningar</p>
-<h1 id="antal">0</h1>
-<h3>Ärenden</h3>
-<div id="register"></div>
-</section>
+    <section class="section how" id="sa-fungerar-det">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Från fråga till uppföljning</div>
+          <h2>En smidigare start på varje jobb.</h2>
+          <p>Den planerade tjänsten ska hjälpa kunden och hantverkaren att komma vidare med rätt information från början.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><h3>Kunden berättar</h3><p>Kunden beskriver sitt projekt från mobilen och lämnar uppgifter som hjälper företaget att förstå behovet.</p></article>
+          <article class="step"><h3>Behovet blir tydligt</h3><p>Nordbygg ska samla projektets omfattning och sammanfatta nästa frågor — utan att utlova obekräftade priser.</p></article>
+          <article class="step"><h3>Företaget följer upp</h3><p>Hantverkaren ska kunna hantera ärendet, anteckna nästa steg och följa status från sin kontrollpanel.</p></article>
+        </div>
+      </div>
+    </section>
 
-<small>Nordbygg 1.4 – Demo. Använd endast fiktiva kunduppgifter. Svaren är simulerade och uppgifterna sparas lokalt.</small>
-</main>
-<div id="statusnotis" role="status" aria-live="polite" hidden></div>
+    <section class="status-section">
+      <div class="wrap">
+        <div class="status-panel">
+          <div>
+            <h2>Nordbygg är under utveckling.</h2>
+            <p>Den publika demonstrationen är inte en produktionstjänst. Den använder simulerade svar och sparar testärenden lokalt i webbläsaren. Använd bara fiktiva uppgifter. Inloggning, synkroniserad kontrollpanel, riktigt AI-stöd och publikt offertflöde färdigställs separat innan lansering.</p>
+          </div>
+          <span class="status-pill">Pilotförberedelse</span>
+        </div>
+        <p class="demo-note">Öppnar du demonstrationen lämnar du den här informationssidan och går till den lokala testdemon.</p>
+      </div>
+    </section>
+  </main>
 
-<script>
-const el=id=>document.getElementById(id);
-let kunder=JSON.parse(localStorage.getItem('nordbygg')||'[]');
-
-let notisTimer;
-function visaNotis(text){
-const n=el('statusnotis');
-n.hidden=false;
-n.textContent=text;
-clearTimeout(notisTimer);
-notisTimer=setTimeout(()=>{n.hidden=true;n.textContent='';},3500);
-}
-function visa(id){
-el('kund').hidden=id!=='kund';
-el('foretag').hidden=id!=='foretag';
-uppdatera();
-}
-
-function svara(text){
-let q=text||el('fraga').value.trim();
-if(!q)return;
-let r='Berätta gärna mer om ditt projekt och fyll i vårt offertformulär.';
-if(/altan/i.test(q)){
-r='Vi hjälper dig gärna att bygga en altan. Hur stor altan önskar du? Priset beror på material och konstruktion.';
-}else if(/kök/i.test(q)){
-r='Vi hjälper till med köksrenoveringar. Vill du renovera hela köket eller bara delar av det?';
-}else if(/badrum/i.test(q)){
-r='Vi hjälper dig gärna med badrumsrenovering. Beskriv ditt projekt i offertformuläret.';
-}else if(/pris|kostar/i.test(q)){
-r='Priset beror på projektets omfattning. Begär gärna en kostnadsfri offert.';
-}
-el('chat').textContent+='\n\nDu: '+q+'\n\nNordbygg: '+r;
-el('fraga').value='';
-}
-
-function offert(){
-let namn=el('namn').value.trim();
-let kontakt=el('kontakt').value.trim();
-let ort=el('ort').value.trim();
-let projekt=el('projekt').value.trim();
-let typ=el('projekttyp').value;
-
-if(!namn||!kontakt||!ort||!projekt||!typ){
-el('status').textContent='Fyll i alla fält.';
-return;
-}
-
-kunder.unshift({namn,kontakt,ort,projekt,typ,status:'Ny',datum:new Date().toLocaleDateString('sv-SE')});
-localStorage.setItem('nordbygg',JSON.stringify(kunder));
-el('status').textContent='Tack! Din testförfrågan har registrerats.';
-['namn','kontakt','ort','projekt','projekttyp'].forEach(id=>el(id).value='');
-uppdatera();
-}
-
-function projekttyp(k){
-if(k.typ)return k.typ;
-const p=k.projekt||'';
-if(/altan/i.test(p))return 'Altanbygge';
-if(/badrum/i.test(p))return 'Badrumsrenovering';
-if(/kök/i.test(p))return 'Köksrenovering';
-if(/husbygge|bygga hus|nybygg/i.test(p))return 'Husbygge';
-if(/tillbygg/i.test(p))return 'Tillbyggnad';
-if(/tak/i.test(p))return 'Takrenovering';
-return 'Övrigt';
-}
-function uppdatera(){
-el('antal').textContent=kunder.length;
-let lista=el('register');
-lista.replaceChildren();
-
-if(!kunder.length){
-lista.textContent='Inga förfrågningar ännu.';
-}
-
-kunder.forEach(k=>{
-let arende=document.createElement('details');
-arende.className='lead';
-let summary=document.createElement('summary');
-summary.textContent=projekttyp(k);
-let badge=document.createElement('span');
-badge.className='casebadge';
-const statusText=()=>!k.status||k.status==='Ny'?'Nytt ärende':k.status;
-badge.textContent=statusText();
-summary.appendChild(badge);
-arende.appendChild(summary);
-let kort=document.createElement('div');
-kort.className='casebody';
-kort.textContent='FÖRFRÅGAN\n'+k.namn+'\nTelefon: '+k.kontakt+'\nOrt: '+(k.ort||'')+'\nProjekt: '+k.projekt+'\nDatum: '+(k.datum||'');
-let label=document.createElement('label');
-label.style.display='block';
-label.textContent='Status: ';
-let select=document.createElement('select');
-select.style.cssText='font-size:16px;padding:10px;margin-top:10px;border-radius:8px';
-['Ny','Pågående','Klar'].forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;select.appendChild(o);});
-select.value=k.status||'Ny';
-select.addEventListener('change',()=>{k.status=select.value;badge.textContent=statusText();localStorage.setItem('nordbygg',JSON.stringify(kunder));visaNotis('Status sparad: '+k.namn+' – '+k.status);});
-label.appendChild(select);
-kort.appendChild(label);
-let anteckningsLabel=document.createElement('label');
-anteckningsLabel.style.display='block';
-anteckningsLabel.style.marginTop='12px';
-anteckningsLabel.textContent='Interna anteckningar';
-let anteckning=document.createElement('textarea');
-anteckning.rows=3;
-anteckning.placeholder='Skriv exempelvis nästa steg eller vad ni kommit överens om';
-anteckning.value=k.anteckning||'';
-anteckningsLabel.appendChild(anteckning);
-kort.appendChild(anteckningsLabel);
-let spara=document.createElement('button');
-spara.type='button';
-spara.textContent='Spara anteckning';
-spara.addEventListener('click',()=>{
-k.anteckning=anteckning.value;
-localStorage.setItem('nordbygg',JSON.stringify(kunder));
-visaNotis('Anteckning sparad: '+k.namn);
-});
-kort.appendChild(spara);
-arende.appendChild(kort);
-lista.appendChild(arende);
-});
-}
-uppdatera();
-</script>
+  <footer>
+    <div class="wrap footer-inner">
+      <a href="index.html">Nordbygg</a>
+      <span>Digital kundmottagning för byggföretag · Under utveckling</span>
+    </div>
+  </footer>
 </body>
 </html>
-
