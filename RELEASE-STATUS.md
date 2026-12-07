@@ -23,7 +23,7 @@ Senast uppdaterad: 2026-12-07. Alla testdata ska vara fiktiva.
 ## Kvar före produktionsdrift
 
 1. Slutför interaktiv inloggning och CRUD-test i företagskontrollpanelen med fiktiva testkonton; gör också en andra fysisk enhet-test.
-2. Aktivera och verifiera skydd mot läckta lösenord i Supabase Auth.
+2. Skydd mot läckta lösenord är avstängt. Supabases aktuella dokumentation anger att funktionen kräver Pro-plan eller högre ([lösenordssäkerhet](https://supabase.com/docs/guides/auth/password-security)). Projektet är avsett att ligga kvar på Free, så jag har inte uppgraderat eller skapat en kostnad. CEO-beslut krävs om planen ska uppgraderas för att aktivera funktionen; varningen kvarstår tills dess.
 3. Bygg onboarding med separat företagspersonal och företagsspecifika profiler/mottagningsidentifierare. Nuvarande testform kan inte ta emot från godtyckliga företag.
 4. Ersätt test-endpointen med en produktionslösning med robust spam-/rate-limit-skydd, servervalidering och rätt routing innan den tar emot personuppgifter.
 5. Besluta om notiser; kostnadsbelagda leverantörer behöver CEO-godkännande.
