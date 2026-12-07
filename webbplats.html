@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nordbygg utvecklas som en digital receptionist och ett enkelt kundhanteringssystem för svenska byggföretag.">
+  <meta name="theme-color" content="#123c31">
+  <title>Nordbygg — Fånga nästa uppdrag</title>
+  <style>
+    :root{color-scheme:light;--green:#123c31;--green-2:#1d614b;--mint:#e8f0e8;--paper:#f7f6f1;--ink:#172b25;--muted:#58665f;--orange:#eea15a;--line:#dce4dc;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+    .wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+    .topbar{padding:21px 0;border-bottom:1px solid var(--line);background:var(--paper)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-size:19px;font-weight:800;letter-spacing:.08em;color:var(--green)}
+    .brandmark{display:grid;place-items:center;width:34px;height:34px;background:var(--green);color:white;border-radius:10px;font-size:16px;letter-spacing:0}
+    .navlinks{display:flex;align-items:center;gap:28px}
+    .navlinks a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:600}
+    .navlinks a:hover{color:var(--green)}
+    .navlinks .navcta{color:var(--green);border:1px solid #9db5a8;padding:9px 15px;border-radius:999px}
+    .hero{position:relative;overflow:hidden;padding:74px 0 82px;background:var(--green);color:white}
+    .hero:after{content:"";position:absolute;width:420px;height:420px;right:-110px;top:-150px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 46px #ffffff0d,0 0 0 96px #ffffff09}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:#c5d8c9;font-weight:750;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:22px;height:2px;background:var(--orange)}
+    h1{max-width:680px;margin:20px 0;font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.045em}
+    .hero p{max-width:620px;margin:0;color:#d9e5dc;font-size:18px;line-height:1.65}
+    .actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 19px;border-radius:999px;text-decoration:none;font-weight:750;font-size:14px;transition:transform .15s ease,background .15s ease}
+    .button:hover{transform:translateY(-2px)}
+    .button-primary{background:var(--orange);color:#182a22}
+    .button-primary:hover{background:#f4b474}
+    .button-quiet{border:1px solid #b1c5b7;color:white}
+    .hero-card{max-width:380px;justify-self:end;width:100%;padding:24px;background:#ffffff0d;border:1px solid #ffffff30;border-radius:20px;backdrop-filter:blur(4px)}
+    .hero-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .hero-card-top strong{font-size:14px}
+    .demo-chip{padding:5px 10px;border:1px solid #ffffff45;border-radius:999px;font-size:11px;color:#dce8df}
+    .mini-case{padding:16px;background:#fff;color:var(--ink);border-radius:14px}
+    .mini-case-label{color:var(--green-2);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+    .mini-case h2{margin:6px 0;font-size:19px;line-height:1.25}
+    .mini-case p{font-size:13px;color:var(--muted)}
+    .mini-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:14px;padding-top:13px;font-size:12px;color:var(--muted)}
+    .status{color:#94632d;font-weight:750}
+    .section{padding:78px 0}
+    .section-head{max-width:650px;margin-bottom:32px}
+    .section-kicker{color:var(--green-2);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    h2{margin:10px 0 12px;font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.035em;color:var(--green)}
+    .section-head p{margin:0;color:var(--muted);font-size:17px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{min-height:215px;padding:24px;background:white;border:1px solid var(--line);border-radius:18px}
+    .icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:24px;background:var(--mint);border-radius:13px;color:var(--green);font-weight:850;font-size:17px}
+    .card h3{margin:0 0 8px;font-size:19px;color:var(--green)}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .how{background:var(--mint)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:steps}
+    .step{position:relative;padding:22px 22px 22px 0;border-top:1px solid #aebfb2;counter-increment:steps}
+    .step:before{content:"0" counter(steps);display:block;margin-bottom:20px;color:var(--green-2);font-size:13px;font-weight:850;letter-spacing:.08em}
+    .step h3{margin:0 0 8px;color:var(--green);font-size:20px}
+    .step p{margin:0;color:var(--muted);font-size:14px}
+    .status-section{padding:0 0 78px;background:var(--mint)}
+    .status-panel{display:flex;align-items:flex-start;justify-content:space-between;gap:35px;padding:27px 30px;background:var(--green);color:white;border-radius:18px}
+    .status-panel h2{margin:0 0 8px;color:white;font-size:23px}
+    .status-panel p{max-width:700px;margin:0;color:#d9e5dc;font-size:14px}
+    .status-pill{flex:none;padding:7px 12px;border:1px solid #ffffff4d;border-radius:999px;color:#f6cb9e;font-size:12px;font-weight:750}
+    .demo-note{margin-top:14px;color:var(--muted);font-size:12px}
+    footer{padding:25px 0;border-top:1px solid var(--line);background:var(--paper)}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:12px}
+    footer a{color:var(--green);font-weight:700;text-decoration:none}
+    @media(max-width:760px){.hero{padding:56px 0}.hero-inner{grid-template-columns:1fr;gap:38px}.hero-card{justify-self:start;max-width:440px}.cards,.steps{grid-template-columns:1fr}.card{min-height:0}.icon{margin-bottom:17px}.section{padding:58px 0}.status-section{padding-bottom:58px}.status-panel{flex-direction:column;gap:18px}.navlinks{gap:14px}.navlinks a:not(.navcta){display:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Huvudmeny">
+      <a class="brand" href="webbplats.html" aria-label="Nordbygg, startsida"><span class="brandmark" aria-hidden="true">N</span><span>NORDBYGG</span></a>
+      <div class="navlinks">
+        <a href="#funktioner">För byggföretag</a>
+        <a href="#sa-fungerar-det">Så fungerar det</a>
+        <a class="navcta" href="index.html">Se demo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow">Digital kundmottagning för byggföretag</div>
+          <h1>Fånga nästa uppdrag. Få ordning på varje förfrågan.</h1>
+          <p>Nordbygg utvecklas för att hjälpa byggföretag att ta emot kundfrågor, samla projektuppgifter och följa upp varje möjlighet — från första kontakt till nästa steg.</p>
+          <div class="actions">
+            <a class="button button-primary" href="index.html">Öppna demonstrationen <span aria-hidden="true">&nbsp;↗</span></a>
+            <a class="button button-quiet" href="#sa-fungerar-det">Upptäck Nordbygg</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Exempel på en förfrågan i Nordbygg">
+          <div class="hero-card-top"><strong>Ärendekoll</strong><span class="demo-chip">Exempel</span></div>
+          <div class="mini-case">
+            <div class="mini-case-label">Ny förfrågan · Altanbygge</div>
+            <h2>En tydlig start på nästa kunddialog.</h2>
+            <p>Projektuppgifter samlas i ett ärende som hantverkaren kan följa upp.</p>
+            <div class="mini-foot"><span>Teststad · Fiktivt exempel</span><span class="status">Ny</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="funktioner">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Mer tid för hantverket</div>
+          <h2>Byggt kring hur byggjobb börjar.</h2>
+          <p>Nordbygg formas för att minska glappet mellan en kunds första fråga och företagets uppföljning.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="icon" aria-hidden="true">01</div><h3>Fånga uppdrag</h3><p>En enkel digital ingång för kunder som vill beskriva ett bygge eller en renovering.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">02</div><h3>Samla detaljer</h3><p>Projektets typ, plats och beskrivning hålls tillsammans så att nästa steg blir tydligare.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">03</div><h3>Följ upp</h3><p>En gemensam ärendelista är tänkt att göra nya och pågående förfrågningar lättare att hålla koll på.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how" id="sa-fungerar-det">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Från fråga till uppföljning</div>
+          <h2>En smidigare start på varje jobb.</h2>
+          <p>Den planerade tjänsten ska hjälpa kunden och hantverkaren att komma vidare med rätt information från början.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><h3>Kunden berättar</h3><p>Kunden beskriver sitt projekt från mobilen och lämnar uppgifter som hjälper företaget att förstå behovet.</p></article>
+          <article class="step"><h3>Behovet blir tydligt</h3><p>Nordbygg ska samla projektets omfattning och sammanfatta nästa frågor — utan att utlova obekräftade priser.</p></article>
+          <article class="step"><h3>Företaget följer upp</h3><p>Hantverkaren ska kunna hantera ärendet, anteckna nästa steg och följa status från sin kontrollpanel.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="status-section">
+      <div class="wrap">
+        <div class="status-panel">
+          <div>
+            <h2>Nordbygg är under utveckling.</h2>
+            <p>Den publika demonstrationen är inte en produktions­tjänst. Den använder simulerade svar och sparar testärenden lokalt i webbläsaren. Använd bara fiktiva uppgifter. Inloggning, synkroniserad kontrollpanel, riktigt AI-stöd och publikt offertflöde färdigställs separat innan lansering.</p>
+          </div>
+          <span class="status-pill">Pilotförberedelse</span>
+        </div>
+        <p class="demo-note">Öppnar du demonstrationen lämnar du den här informationssidan och går till den lokala testdemon.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a href="webbplats.html">Nordbygg</a>
+      <span>Digital kundmottagning för byggföretag · Under utveckling</span>
+    </div>
+  </footer>
+</body>
+</html>
