@@ -1,0 +1,7 @@
+# Customer-specific browser config: keep customer-specific settings out of shared commits
+public/config.js
+
+# Supabase local secrets and environment files
+.env
+.env.*
+supabase/functions/.env
