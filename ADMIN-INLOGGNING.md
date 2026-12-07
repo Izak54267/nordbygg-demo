@@ -22,7 +22,7 @@ Senast verifierad: 2026-12-07. Endast fiktiva kundärenden har använts.
 
 ## Begränsningar och återstår
 
-- CEO Auth-konto och owner-rad är ännu inte skapade. Inloggningssidan och kontoskapningsfunktionen är färdiga, men CEO-inloggningen kan inte verifieras före kontoskapning.
+- CEO Auth-konto och owner-rad är skapade. Supabase visar kontot som bekräftat. Ett RLS-simulerat owner-anrop såg 2 företag, 2 personalposter, 5 testärenden och 1 plattformsmedlem. En simulerad Beta-session såg 1 företag, 1 personalpost, 2 ärenden och 0 plattformsmedlemmar. Kontot har ännu ingen registrerad första inloggning i Auth, så webbläsarinloggningen är inte verifierad; lösenordet hanteras endast av CEO.
 - CEO-inloggningen använder ett internt alias, inte en riktig e-postadress. Därför finns ingen e-postbaserad lösenordsåterställning; CEO kan byta sitt lösenord efter inloggning och återställa medarbetares lösenord.
 - Medarbetarkonton kan logga in men får ingen särskild arbetsyta utöver konto- och lösenordshantering än. Självregistrering är avstängd.
 - CEO får bred åtkomst till företags- och kunduppgifter. Den åtkomsten ska ingå i Nordbyggs dokumenterade personuppgifts- och behörighetsmodell innan kunddrift.
