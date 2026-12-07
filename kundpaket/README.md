@@ -48,6 +48,10 @@ Den här mallen saknar ännu uthålligt anti-spam/rate-limit-skydd, automatisera
 
 Använd aldrig Supabase secret/service-role-nyckeln i `config.js`, webbsidans JavaScript eller Git. Denna nyckel kringgår RLS. Endast Supabase publishable key får finnas i webbläsarkod, tillsammans med korrekt RLS och minsta behörighet. Lägg hemligheter i Supabase Edge Function secrets.
 
+## Support utan åtkomst till kundärenden
+
+Nordbygg får aldrig åtkomst till kundens ärenden eller databas vid support. Kunden äger hosting, Supabase-konto och nycklar. Felsökning sker med fiktiva testdata och sanerade felkoder; Nordbygg levererar instruktioner eller kodändringar som kunden själv tillämpar. Se [SUPPORTMODELL.md](SUPPORTMODELL.md). Skicka aldrig kundregister, loggar med ärendetext, autentiseringstoken eller nycklar till Nordbygg.
+
 ## GDPR och avtal
 
 Kunden behöver sin egen integritetsinformation, rättslig grund, lagringstid/gallring, rutiner för registrerades rättigheter, incidenthantering och leverantörsgranskning. Nordbygg ska inte publicera en färdig policy för kundens räkning i detta paket. Om Nordbygg senare får åtkomst till kunddata, tar emot loggar eller driftar backend måste rollfördelning och avtal utredas innan det sker.
