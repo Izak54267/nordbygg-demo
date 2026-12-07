@@ -72,8 +72,12 @@ Deno.serve(async (req: Request) => {
     return json(400, { error: "Invalid request." }, origin);
   }
   const loginName = typeof body.login_name === "string" ? body.login_name.trim().toLowerCase() : "";
+  const action = typeof body.action === "string" ? body.action : "create";
   if (!/^[a-z0-9][a-z0-9._-]{1,31}$/.test(loginName) || ["admin", "ceo", "owner", "root"].includes(loginName)) {
     return json(400, { error: "Välj ett annat användarnamn." }, origin);
+  }
+  if (action !== "create" && action !== "reset") {
+    return json(400, { error: "Ogiltig kontoåtgärd." }, origin);
   }
 
   try {
@@ -94,6 +98,29 @@ Deno.serve(async (req: Request) => {
 
     const passwordBytes = crypto.getRandomValues(new Uint8Array(32));
     const temporaryPassword = btoa(String.fromCharCode(...passwordBytes)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+
+    if (action === "reset") {
+      const lookup = await fetch(
+        PROJECT_URL + "/rest/v1/platform_members?select=user_id,role,active&login_name=eq." + encodeURIComponent(loginName),
+        { headers: { apikey: key, Authorization: "Bearer " + key } },
+      );
+      const rows = await lookup.json();
+      if (!lookup.ok || !Array.isArray(rows) || rows.length !== 1 || rows[0].role !== "employee" || rows[0].active !== true) {
+        return json(404, { error: "Aktivt medarbetarkonto hittades inte." }, origin);
+      }
+      const updated = await adminRequest("/auth/v1/admin/users/" + encodeURIComponent(rows[0].user_id), "PUT", key, {
+        password: temporaryPassword,
+        email_confirm: true,
+      });
+      if (!updated.ok) return json(503, { error: "Lösenordet kunde inte återställas." }, origin);
+      return json(200, {
+        ok: true,
+        login_name: loginName,
+        temporary_password: temporaryPassword,
+        message: "Det nya tillfälliga lösenordet visas endast en gång.",
+      }, origin);
+    }
+
     const authResponse = await adminRequest("/auth/v1/admin/users", "POST", key, {
       email: loginName + LOGIN_DOMAIN,
       password: temporaryPassword,
