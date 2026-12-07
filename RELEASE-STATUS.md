@@ -32,6 +32,13 @@ Senast uppdaterad: 2026-12-07. Alla testdata ska vara fiktiva.
 8. Riktig AI väntar på uttryckligt godkännande av kostnad och leverantör. Ingen AI används nu.
 9. Abonnemang/betalning väntar på separat affärsbeslut och kostnadsgodkännande.
 
+## Domän och GDPR-uppdatering
+
+- GitHub Pages använder fortsatt den kostnadsfria adressen https://izak54267.github.io/nordbygg-demo/. Ingen egen domän finns tillgänglig att koppla. En GitHub Pages custom domain kräver en domän som användaren äger och kan konfigurera DNS för; ingen domän har köpts eller ändrats.
+- GDPR-arbetsdokumentet samlar behandlingsregister, rollfördelning, integritetsinformation enligt artiklarna 13–14, biträdesavtal, leverantörer/överföringar, säkerhet och operativa rutiner. Det innehåller öppna fält och är inte en färdig policy.
+- Dataskyddsstatussidan länkar nu arbetsdokumentet och fortsätter varna mot riktiga personuppgifter.
+- GitHub Pages build/deployment för ändringen slutfördes med resultatet success (senaste körning: 47831391520).
+
 ## Kostnader och status
 
 Inga nya betaltjänster, AI-tjänster, betalningsintegrationer eller abonnemang har aktiverats i den här releasen. Tjänsten är inte säkerhetsattesterad, juridiskt godkänd eller produktionsklar.
