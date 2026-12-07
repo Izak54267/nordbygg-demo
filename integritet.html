@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123c31">
+<meta name="description" content="Aktuell integritets- och dataskyddsstatus för Nordbyggs testmiljö.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Integritet och dataskydd — Nordbygg</title>
+<style>
+:root{color-scheme:light;--green:#123c31;--green2:#1d614b;--mint:#e8f0e8;--paper:#f5f6f2;--ink:#172b25;--muted:#607067;--line:#dce4dc;--orange:#eea15a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{width:min(820px,calc(100% - 32px));margin:auto}.top{background:var(--green);color:white;padding:18px 0}.brand{color:#fff;text-decoration:none;font-weight:850;font-size:17px;letter-spacing:.08em}.shell{padding:42px 0 64px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,36px)}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green2)}h1{font-size:clamp(30px,6vw,42px);line-height:1.12;letter-spacing:-.03em;color:var(--green);margin:8px 0 12px}h2{font-size:20px;color:var(--green);margin:28px 0 8px}p,li{color:var(--muted)}.warning{padding:15px 17px;background:#fff3e5;border:1px solid #f0d1ad;border-radius:10px;color:#633f1f}.warning strong{color:#633f1f}ul{padding-left:22px}a{color:var(--green2)}footer{padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}@media(max-width:600px){.shell{padding-top:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">NORDBYGG</a></div></header>
+<main class="wrap shell"><article class="card">
+<div class="eyebrow">Uppdaterad 7 december 2026 · Testmiljö</div>
+<h1>Integritet och dataskydd</h1>
+<p class="warning"><strong>Detta är en statusinformation för utvecklingsmiljön, inte en färdig integritetspolicy.</strong> Nordbygg är inte godkänt för behandling av riktiga kunduppgifter. Använd endast fiktiva testuppgifter tills granskning och produktionsunderlag är klara.</p>
+<h2>Vad testversionen gör</h2>
+<ul>
+<li><strong>Publika demon</strong> simulerar en chatt och sparar exempelärenden och anteckningar i webbläsarens lokala lagring på den enhet där demon används.</li>
+<li><strong>Kontrollpanelen</strong> använder Supabase Auth och databasen för särskilt skapade testkonton. Sessionstoken hålls i sidans minne. Personalåtkomst begränsas av företagstillhörighet och databasens RLS-regler.</li>
+<li><strong>Testformuläret</strong> skickar namn, kontaktuppgift, ort, projekttyp och projektbeskrivning till en serverfunktion och databasen. Det tar endast emot fiktiva testvärden för de två fiktiva testföretagen.</li>
+<li>Testdatabasen finns i Supabase-regionen Stockholm. Testfunktionen körs i Frankfurt. Båda ligger i EU, men regionval i sig innebär inte att GDPR-kraven är uppfyllda.</li>
+<li>Ingen riktig AI, analys-/annonsmätning, abonnemangsbetalning eller betalningsintegration används i den här testversionen.</li>
+</ul>
+<h2>Testuppgifter och lagring</h2>
+<p>Ange inga riktiga namn, telefonnummer, adresser, projektbeskrivningar, bilder eller andra uppgifter som kan identifiera en person. Fiktiva testärenden i databasen finns kvar tills de raderas manuellt. Webbläsardemon kan rensas genom att ta bort webbplatsens lokala lagring i webbläsaren.</p>
+<h2>Innan skarp användning</h2>
+<p>Före behandling av verkliga personuppgifter ska Nordbygg bland annat fastställa och publicera ansvarig juridisk person och kontaktväg, ändamål och rättslig grund, lagringstider och gallring, registrerades rättigheter, personuppgiftsansvar och biträdesroller, personuppgiftsbiträdesavtal, leverantörer och överföringar, incidentrutiner samt verifierad säkerhetskopiering och återställning. Dessa delar är ännu inte färdigställda eller juridiskt granskade.</p>
+<h2>Kontakt och rättigheter</h2>
+<p>En kontaktväg för integritetsfrågor är inte fastställd i denna utvecklingsversion. Skicka därför inte riktiga personuppgifter via testmiljön och använd den inte för att lämna en begäran om tillgång, rättelse eller radering.</p>
+<p><a href="index.html">Tillbaka till Nordbygg</a> · <a href="kontrollpanel.html">Företagsinloggning</a></p>
+</article></main>
+<footer><div class="wrap">Nordbygg · Utvecklingsmiljö · Endast fiktiva uppgifter</div></footer>
+</body></html>
