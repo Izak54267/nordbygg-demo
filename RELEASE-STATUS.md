@@ -37,6 +37,7 @@ Senast uppdaterad: 2026-12-07. Alla testdata ska vara fiktiva.
 ## Kundägd installationsmodell
 
 - Ägaren har bekräftat att kunderna ska driva sin egen webbplats och databas; Nordbygg säljer webbplats/kod. En separat mall finns i [kundpaket/](kundpaket/), med kundkonfiguration, egen Supabase-baslinje och serverfunktion.
+- Ägaren har fastslagit att Nordbygg inte ska ha åtkomst till kundärenden, inte heller vid support. Kundens hosting, Supabase, administrativa konton och nycklar stannar under kundens kontroll. Supportflödet är dokumenterat i [SUPPORTMODELL.md](kundpaket/SUPPORTMODELL.md).
 - Mallen använder endast kundens eget Supabase-projekt efter att kunden konfigurerat det. Den är ännu inte installerad eller integrationstestad mot en separat kundmiljö och ska inte användas för riktiga personuppgifter innan rate-limit/anti-spam, gallring, export/radering, backup/återställning och säkerhetsgranskning är klara.
 - Rollfördelningen bestäms av den faktiska behandlingen. Om Nordbygg inte tar emot eller får åtkomst till kundärenden kan kundföretaget vara ansvarigt för sin egen kundhantering; supportåtkomst eller central drift kräver en ny bedömning och eventuellt biträdesavtal.
 
