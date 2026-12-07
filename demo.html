@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nordbygg</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,sans-serif;background:#f2f2f7;margin:0;color:#18382e}
+header{background:#18382e;color:white;padding:25px}
+h1{margin:0}
+main{padding:16px;max-width:600px;margin:auto}
+section{background:white;padding:18px;border-radius:16px;margin:15px 0}
+button{background:#176a51;color:white;border:0;padding:14px;border-radius:12px;margin:4px;font-size:16px}
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
+#chat{white-space:pre-wrap;line-height:1.6;background:#edf5f0;padding:15px;border-radius:12px}
+small{color:#666}
+.lead{background:#edf5f0;padding:15px;border-radius:12px;margin:10px 0;white-space:pre-wrap}
+#statusnotis{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:#18382e;color:white;padding:14px 20px;border-radius:12px;box-shadow:0 4px 18px #0003;z-index:10}
+ .lead summary{cursor:pointer;font-size:18px;font-weight:600;white-space:normal;padding:8px 0}
+.lead .casebody{margin-top:12px;white-space:pre-wrap}
+.casebadge{display:block;font-size:13px;font-weight:500;color:#176a51;margin:5px 0}
+#projekttyp{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;background:white}
+</style>
+</head>
+<body>
+<header>
+<h1>Nordbygg</h1>
+<p>Din digitala byggassistent</p>
+</header>
+<main>
+<button onclick="visa('kund')">Kundchatt</button>
+<button onclick="visa('foretag')">Kontrollpanel</button>
+
+<section id="kund">
+<h2>Hur kan vi hjälpa dig?</h2>
+<div id="chat">Hej! Välkommen till Nordbygg. Vad vill du bygga eller renovera?</div>
+<button onclick="svara('Bygga altan')">Altan</button>
+<button onclick="svara('Renovera kök')">Kök</button>
+<button onclick="svara('Renovera badrum')">Badrum</button>
+<input id="fraga" placeholder="Skriv din fråga">
+<button onclick="svara()">Skicka</button>
+
+<h3>Begär kostnadsfri offert</h3>
+<input id="namn" placeholder="Namn (testuppgift)">
+<input id="kontakt" placeholder="Telefon (testuppgift)">
+<input id="ort" placeholder="Ort">
+<label for="projekttyp">Typ av projekt</label>
+<select id="projekttyp"><option value="">Välj projekttyp</option><option>Altanbygge</option><option>Husbygge</option><option>Badrumsrenovering</option><option>Köksrenovering</option><option>Tillbyggnad</option><option>Takrenovering</option><option>Övrigt</option></select>
+<textarea id="projekt" placeholder="Beskriv ditt projekt"></textarea>
+<button onclick="offert()">Skicka förfrågan</button>
+<p id="status"></p>
+</section>
+
+<section id="foretag" hidden>
+<h2>Hantverkarens kontrollpanel</h2>
+<p>Inkommande offertförfrågningar</p>
+<h1 id="antal">0</h1>
+<h3>Ärenden</h3>
+<div id="register"></div>
+</section>
+
+<small>Nordbygg 1.4 – Demo. Använd endast fiktiva kunduppgifter. Svaren är simulerade och uppgifterna sparas lokalt.</small>
+</main>
+<div id="statusnotis" role="status" aria-live="polite" hidden></div>
+
+<script>
+const el=id=>document.getElementById(id);
+let kunder=JSON.parse(localStorage.getItem('nordbygg')||'[]');
+
+let notisTimer;
+function visaNotis(text){
+const n=el('statusnotis');
+n.hidden=false;
+n.textContent=text;
+clearTimeout(notisTimer);
+notisTimer=setTimeout(()=>{n.hidden=true;n.textContent='';},3500);
+}
+function visa(id){
+el('kund').hidden=id!=='kund';
+el('foretag').hidden=id!=='foretag';
+uppdatera();
+}
+
+function svara(text){
+let q=text||el('fraga').value.trim();
+if(!q)return;
+let r='Berätta gärna mer om ditt projekt och fyll i vårt offertformulär.';
+if(/altan/i.test(q)){
+r='Vi hjälper dig gärna att bygga en altan. Hur stor altan önskar du? Priset beror på material och konstruktion.';
+}else if(/kök/i.test(q)){
+r='Vi hjälper till med köksrenoveringar. Vill du renovera hela köket eller bara delar av det?';
+}else if(/badrum/i.test(q)){
+r='Vi hjälper dig gärna med badrumsrenovering. Beskriv ditt projekt i offertformuläret.';
+}else if(/pris|kostar/i.test(q)){
+r='Priset beror på projektets omfattning. Begär gärna en kostnadsfri offert.';
+}
+el('chat').textContent+='\n\nDu: '+q+'\n\nNordbygg: '+r;
+el('fraga').value='';
+}
+
+function offert(){
+let namn=el('namn').value.trim();
+let kontakt=el('kontakt').value.trim();
+let ort=el('ort').value.trim();
+let projekt=el('projekt').value.trim();
+let typ=el('projekttyp').value;
+
+if(!namn||!kontakt||!ort||!projekt||!typ){
+el('status').textContent='Fyll i alla fält.';
+return;
+}
+
+kunder.unshift({namn,kontakt,ort,projekt,typ,status:'Ny',datum:new Date().toLocaleDateString('sv-SE')});
+localStorage.setItem('nordbygg',JSON.stringify(kunder));
+el('status').textContent='Tack! Din testförfrågan har registrerats.';
+['namn','kontakt','ort','projekt','projekttyp'].forEach(id=>el(id).value='');
+uppdatera();
+}
+
+function projekttyp(k){
+if(k.typ)return k.typ;
+const p=k.projekt||'';
+if(/altan/i.test(p))return 'Altanbygge';
+if(/badrum/i.test(p))return 'Badrumsrenovering';
+if(/kök/i.test(p))return 'Köksrenovering';
+if(/husbygge|bygga hus|nybygg/i.test(p))return 'Husbygge';
+if(/tillbygg/i.test(p))return 'Tillbyggnad';
+if(/tak/i.test(p))return 'Takrenovering';
+return 'Övrigt';
+}
+function uppdatera(){
+el('antal').textContent=kunder.length;
+let lista=el('register');
+lista.replaceChildren();
+
+if(!kunder.length){
+lista.textContent='Inga förfrågningar ännu.';
+}
+
+kunder.forEach(k=>{
+let arende=document.createElement('details');
+arende.className='lead';
+let summary=document.createElement('summary');
+summary.textContent=projekttyp(k);
+let badge=document.createElement('span');
+badge.className='casebadge';
+const statusText=()=>!k.status||k.status==='Ny'?'Nytt ärende':k.status;
+badge.textContent=statusText();
+summary.appendChild(badge);
+arende.appendChild(summary);
+let kort=document.createElement('div');
+kort.className='casebody';
+kort.textContent='FÖRFRÅGAN\n'+k.namn+'\nTelefon: '+k.kontakt+'\nOrt: '+(k.ort||'')+'\nProjekt: '+k.projekt+'\nDatum: '+(k.datum||'');
+let label=document.createElement('label');
+label.style.display='block';
+label.textContent='Status: ';
+let select=document.createElement('select');
+select.style.cssText='font-size:16px;padding:10px;margin-top:10px;border-radius:8px';
+['Ny','Pågående','Klar'].forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;select.appendChild(o);});
+select.value=k.status||'Ny';
+select.addEventListener('change',()=>{k.status=select.value;badge.textContent=statusText();localStorage.setItem('nordbygg',JSON.stringify(kunder));visaNotis('Status sparad: '+k.namn+' – '+k.status);});
+label.appendChild(select);
+kort.appendChild(label);
+let anteckningsLabel=document.createElement('label');
+anteckningsLabel.style.display='block';
+anteckningsLabel.style.marginTop='12px';
+anteckningsLabel.textContent='Interna anteckningar';
+let anteckning=document.createElement('textarea');
+anteckning.rows=3;
+anteckning.placeholder='Skriv exempelvis nästa steg eller vad ni kommit överens om';
+anteckning.value=k.anteckning||'';
+anteckningsLabel.appendChild(anteckning);
+kort.appendChild(anteckningsLabel);
+let spara=document.createElement('button');
+spara.type='button';
+spara.textContent='Spara anteckning';
+spara.addEventListener('click',()=>{
+k.anteckning=anteckning.value;
+localStorage.setItem('nordbygg',JSON.stringify(kunder));
+visaNotis('Anteckning sparad: '+k.namn);
+});
+kort.appendChild(spara);
+arende.appendChild(kort);
+lista.appendChild(arende);
+});
+}
+uppdatera();
+</script>
+</body>
+</html>
+
