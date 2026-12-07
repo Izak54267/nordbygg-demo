@@ -12,6 +12,7 @@ Byggföretaget konfigurerar och driver sin installation och bestämmer själv hu
 
 - `public/widget.html` och `public/widget.js`: offertwidget som kunden hostar på sin egen webbplats.
 - `public/kontrollpanel.html`: personalpanel konfigurerad för kundens Supabase-projekt.
+- `public/integritet.html`: tydligt markerad policystrukturmall som kunden måste färdigställa och granska.
 - `public/config.example.js`: mall för publika projektinställningar. Kopiera till `config.js`.
 - `supabase/migrations/20261207150000_single_company_customer_install.sql`: starttabeller, RLS och minsta behörigheter för en företagsinstallation.
 - `supabase/functions/submit-quote/index.ts`: serverfunktion för validerad inskickning.
