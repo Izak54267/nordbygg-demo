@@ -53,7 +53,7 @@
 <footer><div class="wrap">Nordbygg · Testmiljö, inte produktionsdrift. <a href="integritet.html">Integritets- och dataskyddsstatus</a>.</div></footer>
 <script src="config.js"></script>
 <script>
-const BASE='https://kjuqtkmrzoecfnzsxicw.supabase.co';
+const BASE=window.NORDBYGG_CONFIG?.supabaseUrl||'';
 const KEY=window.NORDBYGG_CONFIG?.publishableKey||'';
 const $=id=>document.getElementById(id);
 const state={accessToken:'',refreshToken:'',expiresAt:0,userEmail:'',cases:[],refreshTimer:0,companyId:''};
