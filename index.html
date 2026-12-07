@@ -55,7 +55,7 @@ small{color:#666}
 <div id="register"></div>
 </section>
 
-<small>Nordbygg 1.0 – Demo. Använd endast fiktiva kunduppgifter. Svaren är simulerade och uppgifterna sparas lokalt.</small>
+<small>Nordbygg 1.1 – Demo. Använd endast fiktiva kunduppgifter. Svaren är simulerade och uppgifterna sparas lokalt.</small>
 </main>
 
 <script>
@@ -96,7 +96,7 @@ el('status').textContent='Fyll i alla fält.';
 return;
 }
 
-kunder.unshift({namn,kontakt,ort,projekt,datum:new Date().toLocaleDateString('sv-SE')});
+kunder.unshift({namn,kontakt,ort,projekt,status:'Ny',datum:new Date().toLocaleDateString('sv-SE')});
 localStorage.setItem('nordbygg',JSON.stringify(kunder));
 el('status').textContent='Tack! Din testförfrågan har registrerats.';
 ['namn','kontakt','ort','projekt'].forEach(id=>el(id).value='');
@@ -115,7 +115,17 @@ lista.textContent='Inga förfrågningar ännu.';
 kunder.forEach(k=>{
 let kort=document.createElement('div');
 kort.className='lead';
-kort.textContent='NY FÖRFRÅGAN\n'+k.namn+'\nTelefon: '+k.kontakt+'\nOrt: '+(k.ort||'')+'\nProjekt: '+k.projekt+'\nDatum: '+(k.datum||'');
+kort.textContent='FÖRFRÅGAN\n'+k.namn+'\nTelefon: '+k.kontakt+'\nOrt: '+(k.ort||'')+'\nProjekt: '+k.projekt+'\nDatum: '+(k.datum||'');
+let label=document.createElement('label');
+label.style.display='block';
+label.textContent='Status: ';
+let select=document.createElement('select');
+select.style.cssText='font-size:16px;padding:10px;margin-top:10px;border-radius:8px';
+['Ny','Pågående','Klar'].forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;select.appendChild(o);});
+select.value=k.status||'Ny';
+select.addEventListener('change',()=>{k.status=select.value;localStorage.setItem('nordbygg',JSON.stringify(kunder));});
+label.appendChild(select);
+kort.appendChild(label);
 lista.appendChild(kort);
 });
 }
