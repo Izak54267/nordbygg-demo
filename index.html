@@ -56,7 +56,7 @@ small{color:#666}
 <div id="register"></div>
 </section>
 
-<small>Nordbygg 1.2 – Demo. Använd endast fiktiva kunduppgifter. Svaren är simulerade och uppgifterna sparas lokalt.</small>
+<small>Nordbygg 1.3 – Demo. Använd endast fiktiva kunduppgifter. Svaren är simulerade och uppgifterna sparas lokalt.</small>
 </main>
 <div id="statusnotis" role="status" aria-live="polite" hidden></div>
 
@@ -136,6 +136,25 @@ select.value=k.status||'Ny';
 select.addEventListener('change',()=>{k.status=select.value;localStorage.setItem('nordbygg',JSON.stringify(kunder));visaNotis('Status sparad: '+k.namn+' – '+k.status);});
 label.appendChild(select);
 kort.appendChild(label);
+let anteckningsLabel=document.createElement('label');
+anteckningsLabel.style.display='block';
+anteckningsLabel.style.marginTop='12px';
+anteckningsLabel.textContent='Interna anteckningar';
+let anteckning=document.createElement('textarea');
+anteckning.rows=3;
+anteckning.placeholder='Skriv exempelvis nästa steg eller vad ni kommit överens om';
+anteckning.value=k.anteckning||'';
+anteckningsLabel.appendChild(anteckning);
+kort.appendChild(anteckningsLabel);
+let spara=document.createElement('button');
+spara.type='button';
+spara.textContent='Spara anteckning';
+spara.addEventListener('click',()=>{
+k.anteckning=anteckning.value;
+localStorage.setItem('nordbygg',JSON.stringify(kunder));
+visaNotis('Anteckning sparad: '+k.namn);
+});
+kort.appendChild(spara);
 lista.appendChild(kort);
 });
 }
