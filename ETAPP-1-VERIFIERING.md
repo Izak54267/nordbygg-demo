@@ -23,6 +23,14 @@ Miljö: GitHub Pages-demot och Supabase-projektet Nordbygg (`kjuqtkmrzoecfnzsxic
 | Regional körning | Standardanrop kördes först i `us-east-2`. Formulärets Edge-anrop har därefter låsts till Frankfurt (`eu-central-1`) med `forceFunctionRegion`; ett fiktivt POST-anrop gav HTTP `201` och svarshuvudet `x-sb-edge-region: eu-central-1`. Det är EU-region, men inte bevis på GDPR-efterlevnad. | 
 | Kostnader | Inga betalda AI-, betalnings- eller abonnemangstjänster aktiverade. Edge Functionen använder Supabases projektresurser och kvoter. |
 
+## Återtest efter RLS- och privilegieändring (7 december 2026)
+
+- Konsoliderade de parallella personal-/owner-reglerna till en regel per tabell/åtgärd. Supabase-varningen om flera permissive policies försvann.
+- Lade till minsta nödvändiga SQL-privilegier: personal kan skapa ärenden endast med tillåtna kund-/projektkolumner och uppdatera endast `status` och `anteckning`. `id`, `created_at` och ändring av `company_id` är spärrade för personalrollen. Ärendena skyddas fortfarande av RLS.
+- RLS-kontroller kördes i transaktioner med rollback och endast fiktiva värden: Beta såg 2 egna ärenden och Alfa såg 3 egna ärenden; Beta kunde inte se Alfas rader. CEO-ägarkontot såg båda företagen enligt tidigare uttryckligt behörighetsbeslut.
+- Beta kunde skapa, uppdatera och radera inom sitt företag i transaktionella prov som rullades tillbaka. Försök att skapa i Alfa blockerades av RLS. Uppdateringsförsök mot Alfa påverkade 0 rader och raderingsförsök gav 0 rader. Slutlig beständig datamängd var oförändrad: Alfa 3, Beta 2.
+- Post-testets Supabase-kontroll har inte längre varningar om dubbla permissive policies. Kvar finns läckta-lösenordsskydd (säkerhetsvarning; kräver Pro enligt aktuell Supabase-dokumentation) och ett oanvänt index (informationsnivå).
+
 ## Återstår
 
 - Verifiera synkronisering från två fysiska enheter. Två samtidiga sessioner testades i separata flikar i samma webbläsare.
