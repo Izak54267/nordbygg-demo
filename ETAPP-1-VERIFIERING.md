@@ -10,25 +10,23 @@ Miljö: GitHub Pages-demot och Supabase-projektet Nordbygg (`kjuqtkmrzoecfnzsxic
 | GitHub-repo och gren | `Izak54267/nordbygg-demo`, standardgren `main`; anslutningen har läs- och skrivbehörighet. |
 | Publicering | `molntest.html` laddas från GitHub Pages och visar inloggningsformuläret. |
 | Supabase-projekt | Aktivt (`ACTIVE_HEALTHY`), Stockholm-regionen. |
-| Databasschema | `companies`, `staff_members` och `cases` finns. RLS är aktiverat för samtliga. |
-| Data | Alla tre tabeller rapporterar noll rader. Inga testföretag, personalposter eller testärenden har skapats. |
-| Anonym åtkomst | `has_table_privilege` returnerade `false` för anon-läsning av alla tre tabeller och anon-skapande av ärenden. Policies gäller `authenticated`. Detta kontrollerar Postgres-behörigheter; ett HTTP-anrop mot REST API har ännu inte provats. |
-| Personalåtkomst | Policies begränsar företag och ärenden via `staff_members.company_id` och `auth.uid()`. Personal kan läsa sin egen medlemsrad. `cases` har radregler för läsning, skapande, uppdatering och radering. Kolumnbehörigheter begränsar skapande till kund-/projektfält och uppdatering till status och anteckning. |
+| Testdata | Skapade företagen Fiktivt testföretag Alfa och Beta, två personalposter och två testärenden – ett per företag. Testkonton: `nordbygg-alfa@example.invalid` och `nordbygg-beta@example.invalid`. |
+| RLS | Aktiverat för `companies`, `staff_members` och `cases`. Policies använder personalens `company_id` och `auth.uid()`. Personal kan läsa sin egen medlemsrad. `cases` har radregler för läsning, skapande, uppdatering och radering. Kolumnbehörigheter begränsar skapande till kund-/projektfält och uppdatering till status och anteckning. |
+| Inloggning och datahämtning | Båda fiktiva kontona loggade in genom det publicerade molntestet. Varje konto kunde läsa sitt eget ärende; det andra företagets ärende visades inte. |
+| Ärendeskapande | Molntestets autentiserade formulär skapade ett fiktivt altanärende för vardera företaget. Databasen visar ett ärende per företags-ID, båda med status `Ny`. |
+| Utloggning | Molntestet återgick till inloggningsvyn och visade ”Utloggad lokalt” för båda kontona. Serverns token-revokering verifierades inte separat. |
+| Nekade försök | Under transaktioner med rollen `authenticated` och respektive användar-ID returnerade riktad läsning av det andra företagets ärende 0 rader. Uppdateringsförsök returnerade inga rader. Betas försök att skapa ett ärende med Alfas företags-ID nekades med RLS-fel `42501`. |
+| Anonym åtkomst | `has_table_privilege` returnerade `false` för anon-läsning av alla tre tabeller och anon-skapande av ärenden. En läsning under Postgres-rollen `anon` nekades med `42501`. Dessa direkta negativa försök kördes via SQL-rollen; motsvarande HTTP-anrop mot REST API har ännu inte provats. |
 | Databasindex | Lade till migrationen `index_staff_members_company_id` med index på `staff_members.company_id`, som RLS- och företagsuppslag använder. |
-| Säkerhetsråd | Supabase-issues rapporterar inga säkerhets- eller hälsoproblem. Prestandakontrollen visar två oanvända index: `cases_company_idx` och det nya `staff_members_company_id_idx`. Båda tabellerna är tomma, så indexanvändning kan inte bedömas med verklig belastning. |
+| Säkerhetsråd | Supabase-issues rapporterar inga säkerhets- eller hälsoproblem. Prestandakontrollen visar två oanvända index: `cases_company_idx` och `staff_members_company_id_idx`. Tabellerna är små; belastning och indexnytta behöver följas upp när volymen ökar. |
 | Kostnader | Inga betalda tjänster aktiverade. |
 
-## Blockerat / ej verifierat
+## Återstår
 
-GitHub- ja Supabase-anslutningarna ger åtkomst till repository och databasschemat, men de tillgängliga Supabase-verktygen exponerar ingen hantering av Auth-användare. Därför har inga lösenord eller användarkonton skapats. Utan två Auth-användare och deras `staff_members`-kopplingar går det inte att verifiera inloggning, utloggning, ärendeskrivning, synkronisering mellan enheter eller isolering mellan två företag genom faktiska användar-API-anrop.
+- Verifiera två samtidiga sessioner eller två separata enheter. Testerna gjordes sekventiellt i samma webbläsare.
+- Prova motsvarande otillåtna anrop direkt över HTTP mot REST API.
+- Kontrollera separat att Supabase Auth återkallar token vid utloggning.
+- Den publika offertblanketten i `index.html` använder fortfarande `localStorage`; den är inte ansluten till Supabase.
+- Produktionssäkerhet, GDPR-krav, gallring, export/radering, backup/återställning och juridiska avtal är inte verifierade.
 
-Molntestets inloggningsgränssnitt finns publicerat, men detta bekräftar inte att Auth eller RLS fungerar i verkliga API-anrop. Den publika offertblanketten i `index.html` använder fortfarande `localStorage`; den är inte ansluten till Supabase.
-
-## Nästa steg
-
-1. Skapa två Auth-användare för fiktiva företag via ett säkert Auth-administrationsflöde och koppla varje användare till sitt företag.
-2. Kör autentiserade och anonyma API-tester: läsa, skapa, uppdatera och radera inom samma företag; neka åtkomst mellan företag och från anon.
-3. Verifiera samma ärenden från två separata sessioner/enheter och testa utloggning.
-4. Anslut offertflödet först när rätt företagstilldelning, serversidevalidering och skydd mot spam är implementerade.
-
-Det här dokumentet är en verifieringslogg, inte ett intyg om GDPR-efterlevnad eller produktionssäkerhet.
+Lösenorden genererades slumpmässigt och har inte lagts i repositoryt eller rapporten. Denna verifieringslogg är inte ett intyg om GDPR-efterlevnad eller produktionssäkerhet.
