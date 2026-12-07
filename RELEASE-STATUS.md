@@ -1,0 +1,37 @@
+# Nordbygg – aktiv release
+
+Senast uppdaterad: 2026-12-07. Alla testdata ska vara fiktiva.
+
+## I den publicerade releasen
+
+- Svensk publik landningssida med länkar till demonstration, företagsinloggning och dataskyddsstatus.
+- Lokal demo med simulerad chat och webbläsarlagring, tydligt avskild från molnflödena.
+- Supabase-kopplad företagskontrollpanel för Auth-anslutna testkonton. Den har sök, status-/projekttypfilter, kundhistorik, interna anteckningar, CSV-export, statusuppdatering och radering.
+- CEO-administration med egen plattformsroll, listning över företag/ärenden/medlemmar och hantering av medarbetarkonton.
+- Avgränsat fiktivt offerttest via Edge Function för testföretag Alfa och Beta.
+- Integritets- och dataskyddsstatus sida som uttryckligen inte utger sig för att vara en färdig policy.
+
+## Verifierat
+
+- GitHub-repo `Izak54267/nordbygg-demo`, gren `main`; ändringarna ligger i tre sammanhängande commits.
+- Huvudsida, kontrollpanel och integritetsstatus öppnades live från GitHub Pages efter publicering.
+- Supabase-projektet är `ACTIVE_HEALTHY` i regionen `eu-north-1` (Stockholm).
+- RLS är aktivt för företagsdata och plattformsmedlemmar. Supabase-policykatalogen visar tenantregler och separat owner-behörighet.
+- Tidigare Etapp 1-rapport beskriver fiktiv Alfa/Beta-isolering, autentiserade offerter och anonymt nekade REST-anrop: [ETAPP-1-VERIFIERING.md](ETAPP-1-VERIFIERING.md).
+- Senaste Supabase security check har en kvarstående varning: leaked password protection är avstängt.
+
+## Kvar före produktionsdrift
+
+1. Slutför interaktiv inloggning och CRUD-test i företagskontrollpanelen med fiktiva testkonton; gör också en andra fysisk enhet-test.
+2. Aktivera och verifiera skydd mot läckta lösenord i Supabase Auth.
+3. Bygg onboarding med separat företagspersonal och företagsspecifika profiler/mottagningsidentifierare. Nuvarande testform kan inte ta emot från godtyckliga företag.
+4. Ersätt test-endpointen med en produktionslösning med robust spam-/rate-limit-skydd, servervalidering och rätt routing innan den tar emot personuppgifter.
+5. Besluta om notiser; kostnadsbelagda leverantörer behöver CEO-godkännande.
+6. Fastställ juridisk person, kontaktväg, personuppgiftsroller, rättslig grund, lagring/gallring, biträdesavtal, leverantörslista och incidentprocess och granska juridiskt.
+7. Dokumentera backup/återställning och testa dataexport/radering i fullständigt kontoärendeflöde.
+8. Riktig AI väntar på uttryckligt godkännande av kostnad och leverantör. Ingen AI används nu.
+9. Abonnemang/betalning väntar på separat affärsbeslut och kostnadsgodkännande.
+
+## Kostnader och status
+
+Inga nya betaltjänster, AI-tjänster, betalningsintegrationer eller abonnemang har aktiverats i den här releasen. Tjänsten är inte säkerhetsattesterad, juridiskt godkänd eller produktionsklar.
