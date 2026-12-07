@@ -22,17 +22,25 @@ Byggföretaget konfigurerar och driver sin installation och bestämmer själv hu
 1. Kunden skapar ett eget GitHub-repo eller väljer egen webbhost och eget domännamn. Kunden kontrollerar publicering, TLS och DNS.
 2. Kunden skapar ett eget Supabase-projekt i sitt eget konto och väljer region, plan och avtal själv.
 3. Kör SQL-migrationen i kundens projekt. Den skapar ett enda byggföretag per installation, personalposter, ärendetabell och RLS.
-4. Skapa personalens Auth-konton i kundens Supabase Auth. Lägg varje användares Auth-ID i `staff_members` tillsammans med företagets ID. Spara inte lösenord i koden.
-5. Kopiera `config.example.js` till `public/config.js` och fyll i kundens Supabase URL, publishable key, företagets UUID och den egna integritetssidan.
-6. Ändra CSP-raden i HTML-filerna så `connect-src` innehåller endast kundens exakta Supabase-värd.
-7. Deploya Edge Functionen till kundens Supabase. Sätt serverhemligheterna `ALLOWED_ORIGINS` (exakta HTTPS-origins, kommaseparerade) och `NORD_BYGG_COMPANY_ID`. Supabase injicerar sin servernyckel; använd den endast i funktionen.
-8. Host widgeten på kundens domän. Kunden kan lägga till den på sin webbplats med:
+4. Skapa en företagsrad via kundens Supabase SQL Editor och spara ID:t som visas:
+   ```sql
+   insert into public.companies (name) values ('Kundens byggföretag') returning id;
+   ```
+5. Skapa personalens Auth-konton i kundens Supabase Auth. Lägg varje Auth-ID i `staff_members` med företagets ID:
+   ```sql
+   insert into public.staff_members (user_id, company_id) values ('AUTH_USER_UUID', 'COMPANY_UUID');
+   ```
+   Spara aldrig lösenord i koden.
+6. Kopiera `config.example.js` till `public/config.js` och fyll i kundens Supabase URL, publishable key, företagets UUID och den egna integritetssidan.
+7. Ändra CSP-raden i HTML-filerna så `connect-src` innehåller endast kundens exakta Supabase-värd.
+8. Deploya Edge Functionen till kundens Supabase. Sätt serverhemligheterna `ALLOWED_ORIGINS` (exakta HTTPS-origins, kommaseparerade) och `NORD_BYGG_COMPANY_ID`. Konfigurationen `supabase/config.toml` anger `verify_jwt=false` endast för den publika offertfunktionen. Supabase injicerar servernycklar; använd dem endast i funktionen.
+9. Host widgeten på kundens domän. Kunden kan lägga till den på sin webbplats med:
    
    ```html
    <iframe src="https://KUNDENS-DOMÄN/widget.html" title="Skicka en offertförfrågan" loading="lazy" referrerpolicy="no-referrer" style="width:100%;max-width:440px;height:760px;border:0;border-radius:18px"></iframe>
    ```
 
-9. Testa först med fiktiva uppgifter: anonym REST-läsning ska nekas, personal ska bara se kundens projekt, export/radering och gallring ska provas. Publicera inte formuläret för riktiga kunder innan punkterna i avsnittet nedan är klara.
+10. Testa först med fiktiva uppgifter: anonym REST-läsning ska nekas, personal ska bara se kundens projekt, export/radering och gallring ska provas. Publicera inte formuläret för riktiga kunder innan punkterna i avsnittet nedan är klara.
 
 ## Säkerhetsgränser innan skarp drift
 
